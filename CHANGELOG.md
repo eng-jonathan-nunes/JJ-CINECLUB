@@ -1,5 +1,11 @@
 # Histórico do J&J CineClub
 
+## v1.6.1 — 29/11/2026
+
+- Lixeira acionada por deslize direto, sem espera de 280 ms. Movimento horizontal reconhecido a partir de 6 px e lixeira revelada ao soltar após 18 px (antes 42 px). Arraste pode começar em qualquer parte do cartão; toques simples nos controles e rolagem vertical continuam previstos.
+- Animação de abertura/fechamento mais rápida. Exclusão continua exigindo toque na lixeira e confirmação. Sem mudanças no catálogo, backups ou sincronização.
+- Testes: sintaxe, igualdade da base inicial e 14 cenários de reconhecimento/limiares do gesto. Toque real no celular ainda precisa ser validado.
+
 ## v1.6 — 29/11/2026
 
 - No catálogo, segurar por cerca de 280 ms e deslizar para a esquerda revela a lixeira; deslizar de volta ou tocar fora fecha. Rolagem vertical, toque na ficha e controles de assistidos e avaliação preservados. No computador, clique com o botão direito ou use a tecla Delete com foco na obra.
