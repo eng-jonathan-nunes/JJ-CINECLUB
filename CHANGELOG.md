@@ -1,5 +1,13 @@
 # Histórico do J&J CineClub
 
+## v1.4 — 29/11/2026
+
+- Miniaturas de capas à esquerda do catálogo, em tamanho 78 × 116 px (68 × 102 px em celulares), com carregamento sob demanda e indicação de ausência/erro de imagem. Capas já cadastradas aparecem automaticamente; não há pesquisa em massa para títulos sem ficha.
+- Editor de capas com pesquisa externa no Google Imagens, colagem de URL HTTPS direta, escolha de resultados com imagens das fontes online existentes, importação da galeria/arquivos, prévia, confirmação e remoção. Não consulta a API do Google nem exige credenciais. Imagens locais são compactadas em JPEG, com limite de 50 mil caracteres por capa, e permanecem no navegador e no backup; a capacidade de armazenamento depende do navegador. Links externos podem expirar ou impedir a exibição.
+- Atualização de fichas mostra miniaturas dos resultados e solicita à Wikipédia imagens representativas em maior resolução, incluindo a original quando disponível. Uma nova capa válida substitui a anterior; quando a fonte não fornece imagem acessível, a capa anterior é preservada e o usuário é informado. Opção explícita de manter a capa atual.
+- Preservados os 176 títulos iniciais, a chave local e os campos de notas, histórico, filas e backups. Nenhuma alteração automática de dados salvos. Metadados de origem da capa são opcionais.
+- Testes executados: sintaxe JavaScript, igualdade do catálogo inicial, lógica de substituição/preservação da capa e validação dos dados JPEG. Testes de navegador real, carregamento das fontes, links do Google e compressão da galeria ainda pendentes.
+
 ## v1.3 — 29/11/2026
 
 - Avaliação única do casal de 1 a 5 estrelas por obra, editável na lista e na ficha; opção para remover a avaliação e filtros de avaliados, não avaliados e favoritos.
