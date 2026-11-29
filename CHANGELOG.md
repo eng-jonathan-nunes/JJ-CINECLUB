@@ -1,5 +1,12 @@
 # Histórico do J&J CineClub
 
+## v1.6 — 29/11/2026
+
+- No catálogo, segurar por cerca de 280 ms e deslizar para a esquerda revela a lixeira; deslizar de volta ou tocar fora fecha. Rolagem vertical, toque na ficha e controles de assistidos e avaliação preservados. No computador, clique com o botão direito ou use a tecla Delete com foco na obra.
+- Exclusão por gesto e pela edição usa a mesma confirmação explícita; remove a obra, ficha, avaliações, marcações e posição nas filas, com gravação local e sincronização já existente.
+- Ficha com grade responsiva de duas colunas em telas maiores e capa acima da sinopse em telas pequenas (até 480 px), dimensões reservadas à imagem e quebra de linhas no texto, evitando sobreposição.
+- Mantidos o catálogo inicial, IDs, chave local, formato dos backups e integração com Supabase. Testes realizados: sintaxe JavaScript, igualdade do catálogo inicial e seis cenários de classificação do gesto. Testes físicos de toque, renderização da ficha e propagação da exclusão na nuvem ainda pendentes.
+
 ## v1.5 — 29/11/2026 (configuração pública concluída; validação real pendente)
 
 - Sincronização privada por conta compartilhada no Supabase, com controle de acesso por linha (RLS), login e restauração automática da sessão. Nenhuma senha ou chave administrativa no repositório.
