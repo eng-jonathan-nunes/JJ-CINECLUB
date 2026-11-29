@@ -75,15 +75,21 @@ async function sync(interactive=false,prefer=''){
  if(!enabled||!session||busy)return false;if(blocked&&!interactive)return false;busy=true;clearTimeout(timer);
  try{
   await loadBase();
-  let local=clone(cb.getRows());if(!validRows(local))throw Error('O catálogo local não passou pela validação.');
+  let local=clone(cb.getRows());if(cb.localState?.()==='invalid'){blocked='storage';status('A cópia local não pôde ser lida. Não será enviada à nuvem. Recupere um backup antes de sincronizar.','pending');return false}if(!validRows(local))throw Error('O catálogo local não passou pela validação.');
   if(base&&same(base.rows,local)&&!interactive){let meta=await dataRequest(filter()+'&select=revision');if(Array.isArray(meta)&&meta.length===1&&meta[0].revision===base.revision){blocked='';status('Catálogo sincronizado com a nuvem.','ok');return true}}
   status('Sincronizando catálogo…','busy');
   let remote=await getRemote();local=clone(cb.getRows());
   if(!remote){
+   if(base&&cb.localState?.()==='empty'){blocked='initial';status('Não há cópia local nem catálogo na nuvem. Recupere um backup antes de iniciar novamente.','pending');return false}
    if(!interactive||!confirm('Enviar o catálogo que está neste dispositivo para iniciar a nuvem? Faça isso primeiro no celular que contém seu histórico.')){blocked='initial';status('A nuvem está vazia. Use este botão somente no dispositivo que contém o catálogo que deseja preservar.','pending');return false}
    remote=await putRemote(null,local);if(!remote){status('Outro dispositivo iniciou a nuvem. Tentaremos novamente.','pending');blocked='';schedule(1000);return false}
   }
   let first=!base;
+  // Ausência de uma cópia local é uma recuperação, nunca uma ordem para apagar a nuvem.
+  if(cb.localState?.()==='empty'&&!same(local,remote.rows)){
+   if(!cb.applyRows(clone(remote.rows))){blocked='storage';status('Não foi possível recuperar o catálogo neste navegador. A nuvem permanece intacta.','pending');return false}
+   base={revision:remote.revision,rows:clone(remote.rows)};await writeBase(owner,base);try{localStorage.setItem(ownerKey,owner)}catch{}blocked='';status('Catálogo recuperado da nuvem.','ok');return true
+  }
   if(first&&!same(local,remote.rows)&&!same(local,cb.seed)){
    if(!interactive||!confirm('Este dispositivo e a nuvem têm informações diferentes. Combinar as alterações tomando o catálogo inicial como referência? Se houver conflito, nada será sobrescrito sem sua escolha.')){blocked='initial';status('Há dados diferentes neste dispositivo. Exporte um backup e use Sincronizar agora para combinar.','pending');return false}
   }
