@@ -1,0 +1,2849 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J&J CineClub</title><style>
+:root{color-scheme:dark;--bg:#101116;--panel:#1b1d27;--line:#30323f;--text:#f3f1f7;--muted:#a2a2b3;--pink:#ef75ac;--green:#4ecb84;--blue:#68a5ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#392338 0,transparent 40%),var(--bg);color:var(--text);font:15px system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:24px 16px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,5vw,40px);letter-spacing:-1.6px}small,.muted{color:var(--muted)}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:#20222e;padding:10px 12px}button{cursor:pointer}button:hover{border-color:var(--pink)}button.primary{background:var(--pink);color:#18101a;border:0;font-weight:750}button:disabled{opacity:.5;cursor:default}input,select,textarea{min-width:0;max-width:100%}textarea{width:100%}nav,.bar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin:22px 0}nav button.active{background:#ef75ac25;border-color:var(--pink);color:var(--pink)}.hero{background:linear-gradient(110deg,#292239,#1d2232);border:1px solid #43334a;padding:25px;border-radius:22px;margin:18px 0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--pink);font-weight:800}.hero h2{font-size:clamp(24px,5vw,37px);margin:8px 0}.hero p{max-width:65ch;color:#c7c5d6}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:24px}.stat small{font-size:11px}.bar{margin:15px 0}.bar input{flex:1 1 210px}.bar select{flex:1 1 120px}.list{display:grid;gap:7px}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.item:hover{border-color:#65647d}.titlebtn{background:none;text-align:left;padding:0;border:0;display:block;width:100%;overflow-wrap:anywhere}.titlebtn:hover{color:var(--pink)}.titlebtn strong{font-size:15px}.tags{font-size:11px;color:var(--muted);margin-top:4px}.pill{display:inline-block;font-size:10px;font-weight:650;border:1px solid #59536a;border-radius:10px;padding:2px 6px;margin-left:5px;vertical-align:2px}.checks{display:flex;gap:6px}.check{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid currentColor;background:transparent;position:relative}.check[data-person=je]{color:var(--green)}.check[data-person=jo]{color:var(--blue)}.check[data-person=couple]{color:var(--pink)}.check[aria-checked=true]{background:currentColor}.check[aria-checked=true] span{color:#101116}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.panel{background:var(--panel);padding:18px;border-radius:16px;border:1px solid var(--line);margin:12px 0}.panel h3{margin-bottom:12px}.panel label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}.panel input,.panel select{width:100%}.result{padding:14px;background:#2d2538;border-radius:12px;margin-top:12px}.result h3{margin-bottom:5px}.result button{margin-top:9px}.hidden{display:none!important}dialog{width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;background:#1b1d27;color:var(--text);border:1px solid #51516a;border-radius:18px;padding:20px}dialog::backdrop{background:#000b}dialog h2{margin:8px 0 14px}dialog label{display:block;font-size:12px;color:var(--muted);margin-top:10px}dialog input,dialog select{width:100%;margin-top:4px}a{color:var(--pink)}.close{float:right}.detail{display:flex;gap:14px;align-items:flex-start}.detail img{width:110px;border-radius:10px}.detail div{min-width:0}#message{min-height:20px;color:var(--muted);font-size:12px;margin-top:12px}.empty{padding:24px;color:var(--muted);text-align:center}footer{margin-top:24px;color:var(--muted);font-size:12px} @media(max-width:520px){main{padding:15px 10px 40px}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:18px}.item{padding:10px}.check{width:30px;height:30px}.checks{gap:4px}.tags{font-size:10px}header button{font-size:12px}.bar button{font-size:12px}}
+</style></head><body><main><header><div><div class="eyebrow">NOSSO CINEMA PARTICULAR</div><h1>J&J <span style="color:var(--pink)">CineClub</span></h1></div><button id="cloudBtn">☁ Modo local</button></header><section class="hero"><div class="eyebrow">A PRÓXIMA SESSÃO</div><h2>O que vamos assistir hoje?</h2><p>Um catálogo para dois. Escolham a próxima história, guardem o que já viram e descubram algo novo.</p><div class="actions" style="margin-top:16px"><button class="primary" onclick="tab('decide');roll()">🎲 Sortear agora</button><button onclick="openEdit()">＋ Adicionar título</button></div></section><div class="stats" id="stats"></div><nav><button data-tab="catalog" class="active" onclick="tab('catalog')">Catálogo</button><button data-tab="decide" onclick="tab('decide')">Roleta & sugestões</button><button data-tab="manage" onclick="tab('manage')">Configurações</button></nav><section id="catalog"><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Jé</span><span><i class="dot" style="background:var(--blue)"></i>Jô</span><span><i class="dot" style="background:var(--pink)"></i>Casal</span><span>◉ Marcado na lista antiga (sem atribuição)</span></div><div class="bar"><input id="search" placeholder="Buscar título ou gênero…" oninput="render()"><select id="category" onchange="render()"></select><select id="filter" onchange="render()"><option value="all">Todos os status</option><option value="pending">Nenhum dos dois assistiu</option><option value="je">Jé assistiu</option><option value="jo">Jô assistiu</option><option value="couple">Juntos</option><option value="both">Ambos individualmente</option><option value="priority">Prioridades</option><option value="legacy">Marcações antigas</option><option value="uncertain">A confirmar</option></select><button onclick="voice('search')">🎙</button></div><p class="muted" id="count" style="margin:8px 0"></p><div class="list" id="list"></div></section><section id="decide" class="hidden"><div class="panel"><h3>🎲 Roleta da sessão</h3><label>Quem vai assistir?</label><select id="who"><option value="couple">Casal (ninguém viu, se possível)</option><option value="je">Jé</option><option value="jo">Jô</option><option value="together">Casal (aceita rever)</option></select><label>Categoria</label><select id="rollcat"></select><label>Clima / gênero</label><input id="mood" placeholder="Ex.: suspense, fantasia, comédia"><label>Ocasião especial</label><select id="occasion"><option value="">Sem ocasião</option><option value="natal">Natal com a família</option><option value="pais">Noite com os pais</option><option value="romance">Encontro romântico</option><option value="terror">Maratona de terror</option></select><div class="actions" style="margin-top:13px"><button class="primary" onclick="roll()">Girar roleta</button><button onclick="voice('mood')">🎙 Ditar clima</button></div><div id="rollResult"></div></div><div class="panel"><h3>✨ Descobrir algo novo</h3><p class="muted">O modo local cruza gêneros e suas marcações. A pesquisa online usa o catálogo TMDB quando configurado.</p><label>Pedido em texto ou voz</label><textarea id="prompt" rows="3" placeholder="Ex.: filme de Natal leve para assistir com nossos pais"></textarea><div class="actions" style="margin-top:8px"><button class="primary" onclick="recommend()">Sugerir</button><button onclick="voice('prompt')">🎙 Ditar</button><button onclick="onlineSuggest()">Pesquisar online</button></div><div id="suggestions"></div></div></section><section id="manage" class="hidden"><div class="panel"><h3>Dados e histórico</h3><p class="muted">As marcações antigas não foram atribuídas a ninguém. Se você souber a origem, pode aplicar todas a um perfil.</p><div class="actions" style="margin-top:12px"><button onclick="assign('je')">Atribuir à Jé</button><button onclick="assign('jo')">Atribuir ao Jô</button><button onclick="assign('couple')">Atribuir ao casal</button></div><div class="actions" style="margin-top:12px"><button onclick="exportData()">Exportar backup JSON</button><button onclick="document.getElementById('import').click()">Importar backup</button><input type="file" accept="application/json" id="import" hidden onchange="importData(event)"></div></div><div class="panel"><h3>Sincronização e pesquisa</h3><p id="syncText" class="muted">Esta cópia salva no navegador deste dispositivo. Para sincronizar entre celulares, publique a versão Google Apps Script incluída no pacote.</p><div class="actions" style="margin-top:10px"><button onclick="cloudLogin()">Conectar / atualizar nuvem</button><button onclick="disconnect()">Desconectar</button></div></div></section><div id="message" role="status"></div><footer>J&J CineClub · Catálogo inicial organizado a partir das listas fornecidas. Gêneros são classificações preliminares. Dados de pesquisa: TMDB e OMDb, quando configurados.</footer></main><dialog id="modal"></dialog><script>
+const SEED=[
+  {
+    "id": "1",
+    "title": "Por Trás de Seus Olhos",
+    "cat": "Série",
+    "tags": [
+      "suspense",
+      "psicológico",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "2",
+    "title": "A Criatura de Gyeongseong",
+    "cat": "Dorama",
+    "tags": [
+      "terror",
+      "fantasia",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "3",
+    "title": "Cães de Caça",
+    "cat": "Dorama",
+    "tags": [
+      "ação",
+      "crime"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "4",
+    "title": "Mr. Robot",
+    "cat": "Série",
+    "tags": [
+      "suspense",
+      "tecnologia",
+      "crime"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "5",
+    "title": "Tower of God",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "6",
+    "title": "Attack on Titan (Shingeki no Kyojin)",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "7",
+    "title": "The God of High School",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "8",
+    "title": "Stranger Things",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "terror",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "9",
+    "title": "Mirai Nikki",
+    "cat": "Anime",
+    "tags": [
+      "terror",
+      "suspense",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "10",
+    "title": "O Tempo com Você",
+    "cat": "Filme de anime",
+    "tags": [
+      "romance",
+      "fantasia",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "11",
+    "title": "O Verão em que Hikaru Morreu",
+    "cat": "Anime",
+    "tags": [
+      "terror",
+      "mistério",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "12",
+    "title": "Dexter",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "13",
+    "title": "Tokyo Revengers",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "drama",
+      "ficção científica"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "14",
+    "title": "Democracia em Vertigem",
+    "cat": "Documentário",
+    "tags": [
+      "política",
+      "história"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "15",
+    "title": "Frieren e a Jornada para o Além",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "16",
+    "title": "To Your Eternity",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "drama",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "17",
+    "title": "Made in Abyss",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "18",
+    "title": "Tenet",
+    "cat": "Filme",
+    "tags": [
+      "ficção científica",
+      "ação",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "19",
+    "title": "Cashmiro",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Título não identificado",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "20",
+    "title": "Fullmetal Alchemist",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "ação",
+      "aventura"
+    ],
+    "legacy": true,
+    "priority": true,
+    "uncertain": false,
+    "note": "Confirmar versão (2003 ou Brotherhood); aparece também como prioridade",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "21",
+    "title": "Beau Tem Medo",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": true,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "22",
+    "title": "O Problema dos 3 Corpos",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": true,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "23",
+    "title": "Pobres Criaturas",
+    "cat": "Filme",
+    "tags": [
+      "fantasia",
+      "drama",
+      "romance"
+    ],
+    "legacy": false,
+    "priority": true,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "24",
+    "title": "SPY × FAMILY",
+    "cat": "Anime",
+    "tags": [
+      "comédia",
+      "ação",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "25",
+    "title": "Jujutsu Kaisen",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "26",
+    "title": "Dr. Stone",
+    "cat": "Anime",
+    "tags": [
+      "ficção científica",
+      "aventura"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "Uma lista marcada e outra não",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "27",
+    "title": "Hunter × Hunter",
+    "cat": "Anime",
+    "tags": [
+      "aventura",
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "28",
+    "title": "Cardcaptor Sakura",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "29",
+    "title": "High School Musical: The Musical: The Series",
+    "cat": "Série",
+    "tags": [
+      "musical",
+      "comédia",
+      "drama"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "Marcação da 3ª temporada; outra entrada sem marcação",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "30",
+    "title": "Smallville",
+    "cat": "Série",
+    "tags": [
+      "ação",
+      "fantasia",
+      "drama"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "Outra entrada indica 10 temporadas sem marcação",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "31",
+    "title": "What If...?",
+    "cat": "Série animada",
+    "tags": [
+      "ação",
+      "fantasia",
+      "ficção científica"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "32",
+    "title": "My Name",
+    "cat": "Dorama",
+    "tags": [
+      "ação",
+      "crime",
+      "suspense"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "33",
+    "title": "Homem-Aranha: Através do Aranhaverso",
+    "cat": "Animação",
+    "tags": [
+      "ação",
+      "aventura",
+      "família"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "34",
+    "title": "Ministério da Guerra Sem Regras",
+    "cat": "Filme",
+    "tags": [
+      "ação",
+      "guerra",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "35",
+    "title": "Pesadelo Americano",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Pode ser documentário ou filme",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "36",
+    "title": "A Bruxa",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "37",
+    "title": "O Garoto Sombrio",
+    "cat": "A confirmar",
+    "tags": [
+      "terror"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar título",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "38",
+    "title": "Motoqueiro Fantasma",
+    "cat": "Filme",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "39",
+    "title": "Filhos do Privilégio",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "40",
+    "title": "O Massacre da Serra Elétrica",
+    "cat": "Filme",
+    "tags": [
+      "terror"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar versão",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "41",
+    "title": "O Garoto da Casa ao Lado",
+    "cat": "Filme",
+    "tags": [
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "42",
+    "title": "Naquele Fim de Semana",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "43",
+    "title": "Circle",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "ficção científica"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "44",
+    "title": "Breaking Bad",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "drama",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "45",
+    "title": "Prison Break",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "ação",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "46",
+    "title": "A Princesa e o Sapo",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "musical",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "47",
+    "title": "Teoria Disney",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar título",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "48",
+    "title": "The Act",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "49",
+    "title": "Red: Crescer é uma Fera",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "comédia",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "50",
+    "title": "Garota Exemplar",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "crime",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "51",
+    "title": "Zootopia",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "comédia",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "52",
+    "title": "Mistério e Morte no Hotel Cecil",
+    "cat": "Documentário",
+    "tags": [
+      "crime",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "Recomendação Joie",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "53",
+    "title": "A Cinco Passos de Você",
+    "cat": "Filme",
+    "tags": [
+      "romance",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "54",
+    "title": "Justiceiras (Do Revenge)",
+    "cat": "Filme",
+    "tags": [
+      "comédia",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "55",
+    "title": "O Bebê de Rosemary",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "56",
+    "title": "Oculus",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "57",
+    "title": "Contos do Loop",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "Prime Video (anotação original)",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "58",
+    "title": "Under the Dome",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "59",
+    "title": "Na Estrada (série)",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar versão",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "60",
+    "title": "Desencantada",
+    "cat": "Filme",
+    "tags": [
+      "fantasia",
+      "família",
+      "musical"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "61",
+    "title": "Bocchi the Rock!",
+    "cat": "Anime",
+    "tags": [
+      "musical",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "62",
+    "title": "A Escola do Bem e do Mal",
+    "cat": "Filme",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "63",
+    "title": "Halo",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "Recomendação Ricardo",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "64",
+    "title": "A Conspiração Antivacina",
+    "cat": "Documentário",
+    "tags": [
+      "ciência",
+      "sociedade"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar título exato",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "65",
+    "title": "Documentário sobre terraplanistas",
+    "cat": "Documentário",
+    "tags": [
+      "ciência",
+      "sociedade"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Possivelmente A Terra é Plana",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "66",
+    "title": "Burlesque",
+    "cat": "Filme",
+    "tags": [
+      "musical",
+      "romance",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "67",
+    "title": "Sou um Assassino",
+    "cat": "Documentário",
+    "tags": [
+      "crime"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "68",
+    "title": "Quebrando a Banca",
+    "cat": "Filme",
+    "tags": [
+      "crime",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "69",
+    "title": "Ms. Marvel",
+    "cat": "Série",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "70",
+    "title": "Obsessão (Greta, 2019)",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "71",
+    "title": "O Projeto Adam",
+    "cat": "Filme",
+    "tags": [
+      "ficção científica",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "72",
+    "title": "12 Monkeys",
+    "cat": "A confirmar",
+    "tags": [
+      "ficção científica",
+      "suspense"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": true,
+    "note": "Filme de 1995 ou série de 2015",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "73",
+    "title": "Sex Education",
+    "cat": "Série",
+    "tags": [
+      "comédia",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "3ª temporada",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "74",
+    "title": "The Boys",
+    "cat": "Série",
+    "tags": [
+      "ação",
+      "sátira",
+      "fantasia"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "75",
+    "title": "Ted Bundy",
+    "cat": "Documentário",
+    "tags": [
+      "crime"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar produção",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "76",
+    "title": "Unabomber",
+    "cat": "Documentário",
+    "tags": [
+      "crime"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar produção",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "77",
+    "title": "Mindhunter",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "suspense",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "78",
+    "title": "La Casa de Papel",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "ação",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "79",
+    "title": "All of Us Are Dead",
+    "cat": "Dorama",
+    "tags": [
+      "terror",
+      "ação"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "80",
+    "title": "The Man in the High Castle",
+    "cat": "Série",
+    "tags": [
+      "ficção científica",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "81",
+    "title": "One Day at a Time",
+    "cat": "Série",
+    "tags": [
+      "comédia",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "3 temporadas na lista",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "82",
+    "title": "A Maldição da Mansão Bly",
+    "cat": "Série",
+    "tags": [
+      "terror",
+      "drama",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "83",
+    "title": "Monstros no Trabalho",
+    "cat": "Série animada",
+    "tags": [
+      "família",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "84",
+    "title": "The Sinner",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "suspense",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "85",
+    "title": "Outlander",
+    "cat": "Série",
+    "tags": [
+      "romance",
+      "drama",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "86",
+    "title": "O Espião Inglês",
+    "cat": "Filme",
+    "tags": [
+      "história",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "87",
+    "title": "O Relatório (The Report)",
+    "cat": "Filme",
+    "tags": [
+      "política",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "88",
+    "title": "A Batalha das Correntes",
+    "cat": "Filme",
+    "tags": [
+      "história",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "89",
+    "title": "The Forest (La Forêt)",
+    "cat": "Série",
+    "tags": [
+      "crime",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar série",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "90",
+    "title": "Desventuras em Série",
+    "cat": "Série",
+    "tags": [
+      "aventura",
+      "fantasia",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "91",
+    "title": "Canvas",
+    "cat": "Curta",
+    "tags": [
+      "animação",
+      "drama",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "92",
+    "title": "Matrix",
+    "cat": "Filme",
+    "tags": [
+      "ficção científica",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "93",
+    "title": "American Pie",
+    "cat": "Filme",
+    "tags": [
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "94",
+    "title": "Run (Fuja)",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "95",
+    "title": "O Golpista do Tinder",
+    "cat": "Documentário",
+    "tags": [
+      "crime",
+      "sociedade"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "96",
+    "title": "Marvel (todos)",
+    "cat": "Coleção",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "97",
+    "title": "Sing!",
+    "cat": "Animação",
+    "tags": [
+      "musical",
+      "família",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "98",
+    "title": "Operação Big Hero",
+    "cat": "Animação",
+    "tags": [
+      "ação",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "99",
+    "title": "Cidade de Deus",
+    "cat": "Filme",
+    "tags": [
+      "crime",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "100",
+    "title": "Yesterday",
+    "cat": "Filme",
+    "tags": [
+      "musical",
+      "romance",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "101",
+    "title": "Pokémon: Detetive Pikachu",
+    "cat": "Filme",
+    "tags": [
+      "aventura",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "102",
+    "title": "Até o Último Homem",
+    "cat": "Filme",
+    "tags": [
+      "guerra",
+      "história",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "103",
+    "title": "Anne Frank: Minha Melhor Amiga",
+    "cat": "Filme",
+    "tags": [
+      "história",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "104",
+    "title": "Pets 2",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "105",
+    "title": "Peacemaker",
+    "cat": "Série",
+    "tags": [
+      "ação",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "106",
+    "title": "Me Chame pelo Seu Nome",
+    "cat": "Filme",
+    "tags": [
+      "romance",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "107",
+    "title": "Vingança e Castigo",
+    "cat": "Filme",
+    "tags": [
+      "faroeste",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "108",
+    "title": "Alerta Vermelho",
+    "cat": "Filme",
+    "tags": [
+      "ação",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "109",
+    "title": "Não Olhe para Cima",
+    "cat": "Filme",
+    "tags": [
+      "sátira",
+      "comédia",
+      "ficção científica"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "110",
+    "title": "Mulan",
+    "cat": "Filme",
+    "tags": [
+      "família",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar animação ou live-action",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "111",
+    "title": "Uma Noite no Museu",
+    "cat": "Filme",
+    "tags": [
+      "família",
+      "aventura",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "112",
+    "title": "Monstros S.A.",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "113",
+    "title": "WALL-E",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "ficção científica",
+      "romance"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "114",
+    "title": "Toy Story",
+    "cat": "Animação",
+    "tags": [
+      "família",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "115",
+    "title": "Um Crime de Mestre",
+    "cat": "Filme",
+    "tags": [
+      "crime",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "116",
+    "title": "A Incrível História de Adaline",
+    "cat": "Filme",
+    "tags": [
+      "romance",
+      "fantasia",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "117",
+    "title": "Histórias Cruzadas (The Help)",
+    "cat": "Filme",
+    "tags": [
+      "drama",
+      "história"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "118",
+    "title": "A Serbian Film",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "119",
+    "title": "Salò ou os 120 Dias de Sodoma",
+    "cat": "Filme",
+    "tags": [
+      "drama",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "120",
+    "title": "Pink Flamingos",
+    "cat": "Filme",
+    "tags": [
+      "comédia",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "121",
+    "title": "Slaughtered Vomit Dolls",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "122",
+    "title": "A Centopeia Humana 2",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "123",
+    "title": "Holocausto Canibal",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "124",
+    "title": "Martyrs",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "extremo"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar versão",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "125",
+    "title": "Sem Saída",
+    "cat": "Filme",
+    "tags": [
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar ano",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "126",
+    "title": "Joshua: O Filho do Mal",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "127",
+    "title": "Sorria",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "128",
+    "title": "O Telefone Preto",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "129",
+    "title": "A Entidade",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "130",
+    "title": "Darkness Falls",
+    "cat": "Filme",
+    "tags": [
+      "terror"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "131",
+    "title": "Não! Não Olhe!",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "ficção científica"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "132",
+    "title": "Quando as Luzes se Apagam",
+    "cat": "Filme",
+    "tags": [
+      "terror"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "133",
+    "title": "A Volta dos Mortos-Vivos",
+    "cat": "Filme",
+    "tags": [
+      "terror",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "134",
+    "title": "Ash vs Evil Dead",
+    "cat": "Série",
+    "tags": [
+      "terror",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "135",
+    "title": "The Evil Dead",
+    "cat": "Filme",
+    "tags": [
+      "terror"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar versão",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "136",
+    "title": "O Silêncio dos Inocentes",
+    "cat": "Filme",
+    "tags": [
+      "crime",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "137",
+    "title": "Fragmentado",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "138",
+    "title": "Vidro",
+    "cat": "Filme",
+    "tags": [
+      "suspense",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "139",
+    "title": "Elton John",
+    "cat": "A confirmar",
+    "tags": [
+      "musical",
+      "biografia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Possivelmente Rocketman",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "140",
+    "title": "Elvis Presley",
+    "cat": "A confirmar",
+    "tags": [
+      "musical",
+      "biografia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Possivelmente Elvis",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "141",
+    "title": "Death Note",
+    "cat": "Anime",
+    "tags": [
+      "crime",
+      "psicológico",
+      "suspense"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "142",
+    "title": "Demon Slayer (Kimetsu no Yaiba)",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "143",
+    "title": "My Hero Academia",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "144",
+    "title": "Great Pretender",
+    "cat": "Anime",
+    "tags": [
+      "crime",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "145",
+    "title": "Komi Can't Communicate",
+    "cat": "Anime",
+    "tags": [
+      "comédia",
+      "romance"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "146",
+    "title": "A Lenda de Korra",
+    "cat": "Série animada",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "147",
+    "title": "Romantic Killer",
+    "cat": "Anime",
+    "tags": [
+      "romance",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "148",
+    "title": "Erased",
+    "cat": "Filme",
+    "tags": [
+      "mistério",
+      "suspense"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Lista indica filme; confirmar versão",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "149",
+    "title": "Studio Ghibli (todos)",
+    "cat": "Coleção",
+    "tags": [
+      "fantasia",
+      "família",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "150",
+    "title": "A Viagem de Chihiro",
+    "cat": "Filme de anime",
+    "tags": [
+      "fantasia",
+      "aventura",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "151",
+    "title": "Another",
+    "cat": "Anime",
+    "tags": [
+      "terror",
+      "mistério"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "152",
+    "title": "Palavras que Borbulham como Refrigerante",
+    "cat": "Filme de anime",
+    "tags": [
+      "romance",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "153",
+    "title": "Fireworks",
+    "cat": "Filme de anime",
+    "tags": [
+      "romance",
+      "fantasia"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "154",
+    "title": "A Voz do Silêncio",
+    "cat": "Filme de anime",
+    "tags": [
+      "drama",
+      "romance"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "155",
+    "title": "Anohana",
+    "cat": "Anime",
+    "tags": [
+      "drama",
+      "fantasia"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "156",
+    "title": "Olhos de Gato",
+    "cat": "Filme de anime",
+    "tags": [
+      "fantasia",
+      "romance"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "157",
+    "title": "Take It Slow",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar título",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "158",
+    "title": "Histórias de Fantasmas",
+    "cat": "Anime",
+    "tags": [
+      "terror",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Confirmar anime",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "159",
+    "title": "One Punch Man",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "160",
+    "title": "The Promised Neverland",
+    "cat": "Anime",
+    "tags": [
+      "terror",
+      "mistério",
+      "fantasia"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "161",
+    "title": "Black Clover",
+    "cat": "Anime",
+    "tags": [
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "162",
+    "title": "Hilda",
+    "cat": "Série animada",
+    "tags": [
+      "fantasia",
+      "família",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "163",
+    "title": "Beastars",
+    "cat": "Anime",
+    "tags": [
+      "drama",
+      "psicológico"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "164",
+    "title": "Little Witch Academia",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "165",
+    "title": "One Piece",
+    "cat": "Anime",
+    "tags": [
+      "aventura",
+      "ação",
+      "fantasia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "166",
+    "title": "World Trigger",
+    "cat": "Anime",
+    "tags": [
+      "ficção científica",
+      "ação"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "167",
+    "title": "Ranking of Kings (Ousama Ranking)",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "168",
+    "title": "Mushoku Tensei",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "169",
+    "title": "86 Eighty-Six",
+    "cat": "Anime",
+    "tags": [
+      "ficção científica",
+      "guerra",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "170",
+    "title": "Gokushufudou (O Caminho do Marido de Casa)",
+    "cat": "Anime",
+    "tags": [
+      "comédia",
+      "família"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "171",
+    "title": "Edens Zero",
+    "cat": "Anime",
+    "tags": [
+      "ficção científica",
+      "aventura"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "172",
+    "title": "Teasing Master Takagi-san",
+    "cat": "Anime",
+    "tags": [
+      "romance",
+      "comédia"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "173",
+    "title": "Kujira no Kora (Children of the Whales)",
+    "cat": "Anime",
+    "tags": [
+      "fantasia",
+      "drama"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "174",
+    "title": "Golden Kamuy",
+    "cat": "Anime",
+    "tags": [
+      "aventura",
+      "história"
+    ],
+    "legacy": false,
+    "priority": false,
+    "uncertain": false,
+    "note": "Recomendação Leo/Tamires",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "175",
+    "title": "O Tempo Traz Você pra Mim",
+    "cat": "Dorama",
+    "tags": [
+      "romance",
+      "ficção científica",
+      "mistério"
+    ],
+    "legacy": true,
+    "priority": false,
+    "uncertain": false,
+    "note": "",
+    "je": false,
+    "jo": false,
+    "couple": false
+  },
+  {
+    "id": "176",
+    "title": "Little Movies",
+    "cat": "A confirmar",
+    "tags": [],
+    "legacy": false,
+    "priority": false,
+    "uncertain": true,
+    "note": "Trecho junto de Romantic Killer; confirmar se é um título",
+    "je": false,
+    "jo": false,
+    "couple": false
+  }
+];const CATS=['Filme','Série','Dorama','Anime','Filme de anime','Animação','Série animada','Documentário','Curta','Coleção','A confirmar'];const PEOPLE={je:'Jé',jo:'Jô',couple:'Casal'};const $=x=>document.getElementById(x);const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const key='jj-cineclub-v1';let rows;try{rows=JSON.parse(localStorage.getItem(key))||structuredClone(SEED)}catch{rows=structuredClone(SEED)}let pin='',cloud=false,pending=0,rev=0;const hosted=typeof google!=='undefined'&&!!google.script?.run;function say(t){$('message').textContent=t}function local(){try{localStorage.setItem(key,JSON.stringify(rows))}catch{say('Não foi possível salvar no navegador. Exporte um backup.')}}function api(fn,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args))}async function refresh(){if(!cloud||pending)return;try{let result=await api('loadCatalog',pin,SEED);if(!pending&&result.rev>=rev){rows=result.rows;rev=result.rev;local();render()}}catch(e){say('Não foi possível atualizar a nuvem: '+e.message)}}async function cloudLogin(){if(!hosted){say('Para sincronizar, abra o link publicado do Apps Script; esta é a versão local.');return}let entered=prompt('Código compartilhado de acesso:');if(!entered)return;try{let result=await api('loadCatalog',entered,rows);pin=entered;cloud=true;rows=result.rows;rev=result.rev;local();$('cloudBtn').textContent='☁ Conectado';$('syncText').textContent='Sincronização ativa. Alterações são gravadas na planilha compartilhada.';render();say('Catálogo sincronizado.')}catch(e){say('Não foi possível conectar: '+e.message)}}function disconnect(){cloud=false;pin='';$('cloudBtn').textContent='☁ Modo local';$('syncText').textContent='Modo local, sem sincronização.'} $('cloudBtn').onclick=cloudLogin;setInterval(refresh,20000);async function mutate(id,patch){let i=rows.findIndex(r=>r.id===id);if(patch===null){if(i>=0)rows.splice(i,1)}else if(i<0){rows.push({id,...patch})}else Object.assign(rows[i],patch);local();render();if(cloud){pending++;try{let result=await api('patchCatalog',pin,id,patch);rev=Math.max(rev,result.rev);say('Alteração salva na nuvem.')}catch(e){disconnect();say('Falha ao gravar na nuvem. Backup local mantido; exporte antes de reconectar. '+e.message)}finally{pending--;}}}function tab(name){for(let s of ['catalog','decide','manage'])$(s).classList.toggle('hidden',s!==name);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))}function options(value,all=true){return (all?'<option value="">Todas as categorias</option>':'')+CATS.map(c=>`<option ${c===value?'selected':''}>${esc(c)}</option>`).join('')} $('category').innerHTML=options();$('rollcat').innerHTML=options();function get(id){return rows.find(r=>r.id===id)}function render(){let stats=[['Títulos',rows.length],['Jé',rows.filter(r=>r.je).length],['Jô',rows.filter(r=>r.jo).length],['Juntos',rows.filter(r=>r.couple).length]];$('stats').innerHTML=stats.map(([s,n])=>`<div class="stat"><b>${n}</b><small>${s}</small></div>`).join('');let q=norm($('search').value),c=$('category').value,f=$('filter').value;let filtered=rows.filter(r=>(!q||norm([r.title,r.cat,r.tags.join(' '),r.note].join(' ')).includes(q))&&(!c||r.cat===c)&&(f==='all'||(f==='pending'&&!r.je&&!r.jo&&!r.couple)||(f==='both'&&r.je&&r.jo)||r[f]===true)).sort((a,b)=>Number(b.priority)-Number(a.priority)||a.title.localeCompare(b.title,'pt-BR'));$('count').textContent=`${filtered.length} de ${rows.length} títulos`;const list=$('list');list.replaceChildren();for(let r of filtered){let item=document.createElement('article');item.className='item';let title=document.createElement('button');title.className='titlebtn';title.innerHTML=`<strong>${esc(r.title)}</strong>${r.priority?'<span class="pill">★ Prioridade</span>':''}${r.legacy?'<span class="pill">◉</span>':''}${r.uncertain?'<span class="pill">?</span>':''}<div class="tags">${esc(r.cat)} · ${esc(r.tags.join(' · '))}</div>`;title.onclick=()=>details(r.id);item.append(title);let checks=document.createElement('div');checks.className='checks';for(let p of Object.keys(PEOPLE)){let b=document.createElement('button');b.className='check';b.dataset.person=p;b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(!!r[p]));b.setAttribute('aria-label',`${PEOPLE[p]}: ${r.title}`);b.title=PEOPLE[p];b.innerHTML=`<span>${r[p]?'✓':p==='couple'?'♡':p==='je'?'Jé':'Jô'}</span>`;b.onclick=()=>mutate(r.id,{[p]:!get(r.id)[p]});checks.append(b)}item.append(checks);list.append(item)}if(!filtered.length)list.innerHTML='<div class="empty">Nenhum título encontrado.</div>'}function modal(html){let m=$('modal');m.innerHTML='<button class="close" aria-label="Fechar" onclick="document.getElementById(\'modal\').close()">✕</button>'+html;if(!m.open)m.showModal()}function details(id){let r=get(id);if(!r)return;let d=r.details||{};modal(`<div class="eyebrow">${esc(r.cat)}</div><h2>${esc(r.title)}</h2><div class="detail">${d.poster&&/^https:\/\/image\.tmdb\.org\//.test(d.poster)?`<img src="${esc(d.poster)}" alt="Pôster">`:''}<div><p>${esc(d.overview||'Sinopse ainda não pesquisada.')}</p><p class="muted" style="margin-top:10px">${esc(r.tags.join(' · '))}</p></div></div><div class="panel"><p>Ano: ${esc(d.year||'Não pesquisado')}</p><p>Duração: ${esc(d.runtime||'Não pesquisada')}</p><p>Temporadas: ${esc(d.seasons??'Não pesquisadas / não se aplica')}</p><p>Elenco: ${esc(d.cast||'Não pesquisado')}</p><p>Público (TMDB): ${esc(d.audience||'Não pesquisado')}</p><p>Crítica (Rotten Tomatoes / Metacritic): ${esc(d.critic||'Não pesquisada')}</p><p>IMDb: ${esc(d.imdb||'Não pesquisado')}</p>${d.updated?`<small>Atualizado em ${esc(d.updated)}</small>`:''}</div>${r.note?`<p class="muted">${esc(r.note)}</p>`:''}<div class="actions" style="margin-top:12px"><button class="primary" id="lookup">Buscar / atualizar ficha online</button><button id="edit">Editar</button><button id="priority">${r.priority?'Remover prioridade':'★ Priorizar'}</button></div><p style="margin-top:12px"><a target="_blank" rel="noopener" href="https://www.themoviedb.org/search?query=${encodeURIComponent(r.title)}">TMDB</a> · <a target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${encodeURIComponent(r.title)}">IMDb</a> · <a target="_blank" rel="noopener" href="https://www.rottentomatoes.com/search?search=${encodeURIComponent(r.title)}">Rotten Tomatoes</a></p><div id="lookupResults"></div>`);$('edit').onclick=()=>openEdit(id);$('priority').onclick=async()=>{await mutate(id,{priority:!r.priority});details(id)};$('lookup').onclick=()=>lookup(id)}function openEdit(id){let r=get(id)||{title:'',cat:'Filme',tags:[],note:'',priority:false,uncertain:false};modal(`<h2>${id?'Editar título':'Adicionar título'}</h2><label>Título</label><input id="etitle" value="${esc(r.title)}"><button style="margin-top:7px" onclick="voice('etitle')">🎙 Ditar título</button><label>Categoria</label><select id="ecat">${options(r.cat,false)}</select><label>Gêneros (separados por vírgula)</label><input id="etags" value="${esc(r.tags.join(', '))}"><label>Anotações</label><textarea id="enote" rows="3">${esc(r.note)}</textarea><div class="actions" style="margin-top:14px"><button class="primary" id="saveEdit">Salvar</button>${id?'<button id="delete">Excluir</button>':''}<button onclick="document.getElementById('modal').close()">Cancelar</button></div>`);$('saveEdit').onclick=()=>{let title=$('etitle').value.trim();if(!title)return;let patch={title,cat:$('ecat').value,tags:$('etags').value.split(',').map(x=>x.trim()).filter(Boolean),note:$('enote').value,uncertain:$('ecat').value==='A confirmar'};if(!id){if(rows.some(x=>norm(x.title)===norm(title))&&!confirm('Título semelhante já existe. Adicionar mesmo assim?'))return;Object.assign(patch,{je:false,jo:false,couple:false,legacy:false,priority:false})}mutate(id||('u'+Date.now()+Math.random().toString(36).slice(2,6)),patch);$('modal').close()};if(id)$('delete').onclick=()=>{if(confirm('Excluir '+r.title+' do catálogo?')){mutate(id,null);$('modal').close()}}}async function assign(p){if(!confirm('Marcar todos os títulos da lista antiga para '+PEOPLE[p]+'?'))return;for(let r of rows.filter(r=>r.legacy&&!r[p]))await mutate(r.id,{[p]:true})}function eligible(r,who){if(r.uncertain||r.cat==='Coleção'||r.cat==='A confirmar')return false;if(who==='couple')return !r.couple&&!r.je&&!r.jo;if(who==='together')return !r.couple;if(who==='je'||who==='jo')return !r[who]&&!r.couple;return true}const festive=[{title:'Klaus',cat:'Animação',tags:['natal','família','comédia','drama']},{title:'Esqueceram de Mim',cat:'Filme',tags:['natal','família','comédia']},{title:'O Expresso Polar',cat:'Animação',tags:['natal','família','fantasia']},{title:'O Grinch (2018)',cat:'Animação',tags:['natal','família','comédia']},{title:'As Crônicas de Natal',cat:'Filme',tags:['natal','família','aventura']},{title:'Questão de Tempo',cat:'Filme',tags:['romance','comédia','drama']},{title:'A Vida Secreta de Walter Mitty',cat:'Filme',tags:['família','aventura','drama']},{title:'A Chegada',cat:'Filme',tags:['ficção científica','mistério','drama']},{title:'Dark',cat:'Série',tags:['ficção científica','mistério','suspense']},{title:'Monster',cat:'Anime',tags:['crime','psicológico','suspense']},{title:'Vinland Saga',cat:'Anime',tags:['história','ação','drama']},{title:'Severance (Ruptura)',cat:'Série',tags:['ficção científica','psicológico','mistério']},{title:'O Castelo Animado',cat:'Filme de anime',tags:['fantasia','romance','aventura']},{title:'Move to Heaven',cat:'Dorama',tags:['drama','família']},{title:'Alice in Borderland',cat:'Série',tags:['suspense','ação','ficção científica']}];function moodScore(r,m){let n=norm(m);return r.tags.reduce((s,t)=>s+(n.includes(norm(t))?3:0),0)+(n.includes(norm(r.cat))?2:0)}function resultCard(r,where,reason){let node=document.createElement('div');node.className='result';node.innerHTML=`<h3>${esc(r.title)}</h3><p class="muted">${esc(r.cat)} · ${esc(r.tags.join(' · '))}</p><p style="margin-top:6px">${esc(reason)}</p>`;let b=document.createElement('button');let existing=rows.find(x=>norm(x.title)===norm(r.title));b.textContent=existing?'Abrir ficha':'＋ Adicionar ao catálogo';b.onclick=()=>existing?details(existing.id):mutate('u'+Date.now()+Math.random().toString(36).slice(2,6),{...r,je:false,jo:false,couple:false,legacy:false,priority:false,uncertain:false,note:''});node.append(b);where.append(node)}function roll(){let who=$('who').value,c=$('rollcat').value,m=$('mood').value,o=$('occasion').value;let pool=rows.filter(r=>eligible(r,who)&&(!c||r.cat===c)&&(!m||moodScore(r,m)>0));if(o==='natal')pool=[...pool.filter(r=>r.tags.includes('natal')),...festive.filter(r=>r.tags.includes('natal')&&(!c||r.cat===c)&&!rows.some(x=>norm(x.title)===norm(r.title)&&!eligible(x,who)))];if(o==='pais')pool=pool.filter(r=>r.tags.includes('família')&&!r.tags.includes('extremo'));if(o==='romance')pool=pool.filter(r=>r.tags.includes('romance'));if(o==='terror')pool=pool.filter(r=>r.tags.includes('terror')&&!r.tags.includes('extremo'));if(!o)pool=pool.filter(r=>!r.tags.includes('extremo'));let box=$('rollResult');box.replaceChildren();if(!pool.length){box.textContent='Sem candidatos para esses filtros. Experimente flexibilizar a categoria ou o gênero.';return}let weighted=pool.flatMap(r=>r.priority?[r,r,r]:[r]);let r=weighted[Math.floor(Math.random()*weighted.length)];resultCard(r,box,`Sorteado entre ${pool.length} candidatos${r.priority?' · prioridade de vocês':''}.`)}function recommend(){let p=$('prompt').value,m=norm(p),box=$('suggestions');box.replaceChildren();let history=rows.filter(r=>r.je||r.jo||r.couple||r.legacy||r.priority);if(!history.length)history=rows;let freq={};history.forEach(r=>r.tags.forEach(t=>freq[t]=(freq[t]||0)+1));let candidates=festive.filter(r=>!rows.some(x=>norm(x.title)===norm(r.title)));if(m.includes('natal'))candidates=candidates.filter(r=>r.tags.includes('natal'));else if(m.includes('pais')||m.includes('familia'))candidates=candidates.filter(r=>r.tags.includes('família'));else candidates=candidates.filter(r=>!r.tags.includes('natal'));let scored=candidates.map(r=>({r,s:moodScore(r,p)*20+r.tags.reduce((s,t)=>s+(freq[t]||0),0)})).sort((a,b)=>b.s-a.s);if(!scored.length){box.textContent='Nenhuma sugestão nova na base local. Use a pesquisa online.';return}scored.slice(0,4).forEach(({r})=>resultCard(r,box,'Sugestão local baseada em gêneros e preferências; não é pesquisa de IA em tempo real.'))}function voice(target){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Reconhecimento de voz indisponível neste navegador. Use o microfone do teclado.');return}try{let rec=new SR();rec.lang='pt-BR';rec.onresult=e=>{$(target).value=e.results[0][0].transcript;$(target).dispatchEvent(new Event('input'));say('Áudio convertido em texto.')};rec.onerror=e=>say('Não foi possível usar o microfone: '+e.error);rec.start();say('Ouvindo…')}catch(e){say(e.message)}}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.download='jj-cineclub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function importData(e){if(cloud){say('Desconecte da nuvem antes de importar um backup local.');return}let f=e.target.files[0];if(!f)return;f.text().then(s=>{let data=JSON.parse(s);if(!Array.isArray(data)||!data.every(r=>typeof r.id==='string'&&typeof r.title==='string'&&Array.isArray(r.tags)&&r.tags.every(t=>typeof t==='string')))throw Error('Backup inválido');if(confirm('Substituir catálogo local?')){rows=data;local();render()}}).catch(e=>say(e.message));e.target.value=''}async function lookup(id){if(!cloud){$('lookupResults').textContent='Pesquisa integrada disponível na versão em nuvem com chave TMDB. Use os links acima enquanto isso.';return}let b=$('lookupResults');b.textContent='Pesquisando…';try{let results=await api('searchMedia',pin,get(id).title);b.replaceChildren();for(let r of results){let button=document.createElement('button');button.style.display='block';button.style.marginTop='7px';button.textContent=r.title+' ('+r.year+') · '+r.type;button.onclick=async()=>{button.disabled=true;try{let d=await api('mediaDetails',pin,r.type,r.id);await mutate(id,{details:d});details(id)}catch(e){b.textContent=e.message}};b.append(button)}if(!results.length)b.textContent='Nenhuma correspondência encontrada.'}catch(e){b.textContent=e.message}}async function onlineSuggest(){let b=$('suggestions');if(!cloud){b.textContent='Pesquisa integrada exige versão em nuvem e chave TMDB. Por enquanto, use sugestões locais.';return}b.textContent='Pesquisando catálogo online…';try{let p=$('prompt').value;let results=await api('discoverMedia',pin,p);b.replaceChildren();for(let r of results.filter(r=>!rows.some(x=>norm(x.title)===norm(r.title))))resultCard({title:r.title,cat:r.type==='tv'?'Série':'Filme',tags:r.tags||[]},b,'Sugestão do TMDB · '+r.year);if(!b.children.length)b.textContent='Nenhuma sugestão nova encontrada.'}catch(e){b.textContent=e.message}}render();if(hosted)$('cloudBtn').textContent='☁ Entrar na nuvem';
+</script></body></html>
