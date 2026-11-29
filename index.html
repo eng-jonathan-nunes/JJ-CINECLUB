@@ -3030,7 +3030,7 @@ function previewNewWork(result,d,preferred,queuePerson,query){
 
 /* Descoberta online: histórico permanece local, consultas enviam só os gêneros e até dois títulos de anime. */
 const discoveryGenres={
- 'acao':{wd:['Q188473','Q319221'],anime:'Action'},
+ 'acao':{wd:['Q188473'],anime:'Action'},
  'aventura':{wd:['Q319221'],anime:'Adventure'},
  'comedia':{wd:['Q157443','Q40831'],anime:'Comedy'},
  'crime':{wd:['Q959790'],anime:''},
@@ -3041,17 +3041,16 @@ const discoveryGenres={
  'romance':{wd:['Q1054574'],anime:'Romance'},
  'suspense':{wd:['Q2484376'],anime:'Thriller'},
  'terror':{wd:['Q200092'],anime:'Horror'},
- 'psicologico':{wd:['Q2484376'],anime:'Psychological'},
+ 'psicologico':{wd:[],anime:'Psychological'},
  'guerra':{wd:['Q369747'],anime:''},
  'faroeste':{wd:['Q172980'],anime:''},
- 'sobrenatural':{wd:['Q157394'],anime:'Supernatural'},
+ 'sobrenatural':{wd:[],anime:'Supernatural'},
  'musical':{wd:[],anime:'Music'},
  'esporte':{wd:[],anime:'Sports'},
  'cotidiano':{wd:[],anime:'Slice of Life'},
  'mecha':{wd:[],anime:'Mecha'}
 };
 // Only verified specific Wikidata film genres used; generic genres are optional matches for TV.
-discoveryGenres.acao.wd=['Q188473'];discoveryGenres.aventura.wd=['Q319221'];
 function titleKey(t){return norm(t).replace(/\s*\((?:filme|film|anime|serie|series|tv series|television series|[12]\d{3})(?:[^)]*)\)\s*$/i,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function knownCandidate(c,catalog){let keys=new Set([c.title,...(c.aliases||[])].map(titleKey).filter(Boolean));return catalog.some(r=>{
  let detail=r.details||{};if((c.id&&c.provider==='wikidata'&&detail.wikidataId===c.id)||(c.id&&c.provider==='anilist'&&String(detail.anilistId||'')===String(c.id))||(c.url&&detail.sourceUrl===c.url))return true;
