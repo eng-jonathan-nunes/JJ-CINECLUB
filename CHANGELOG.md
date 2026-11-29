@@ -1,11 +1,11 @@
 # Histórico do J&J CineClub
 
-## v1.5 — 29/11/2026 (preparação; depende da configuração do banco)
+## v1.5 — 29/11/2026 (configuração pública concluída; validação real pendente)
 
 - Sincronização privada por conta compartilhada no Supabase, com controle de acesso por linha (RLS), login e restauração automática da sessão. Nenhuma senha ou chave administrativa no repositório.
 - Catálogo, marcações, estrelas, fichas, capas e Próximos 10 sincronizados como um documento versionado. Mantém o armazenamento local e o formato de backup anteriores. Atualizações pendentes são enviadas após reconexão e a aplicação consulta revisões a cada 15 segundos quando visível.
 - Primeira conexão exige confirmação de envio quando o banco está vazio; dispositivos sem dados recuperam a nuvem. Mesclagem em três vias preserva alterações independentes, usa controle de revisão para evitar gravar sobre atualizações concorrentes e exige decisão explícita em conflitos.
-- Testes realizados: sintaxe do JavaScript; igualdade da base inicial; chave local preservada; mesclagem de alterações independentes, filas de perfis distintos, conflitos e escolhas explícitas, exclusão e recuperação de dispositivo novo. Ainda não testados: banco real, autenticação, IndexedDB, rede, fluxo completo de backup/restauração e sincronização em múltiplos navegadores. Não publicar até configurar e testar.
+- Testes realizados: sintaxe do JavaScript; igualdade da base inicial; chave local preservada; mesclagem de alterações independentes, filas de perfis distintos, conflitos e escolhas explícitas, exclusão e recuperação de dispositivo novo. Ainda não testados: banco real, autenticação, IndexedDB, rede, fluxo completo de backup/restauração e sincronização em múltiplos navegadores. URL do projeto e chave publishable configuradas; o teste de rede deste ambiente não conseguiu resolver o domínio. Antes do merge, confirmar a criação da tabela e da conta de autenticação e exportar backup. Validar a integração no primeiro acesso pelo celular original após a publicação controlada.
 
 ## v1.4 — 29/11/2026
 
