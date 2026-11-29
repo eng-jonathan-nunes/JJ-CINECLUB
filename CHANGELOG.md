@@ -1,5 +1,11 @@
 # Histórico do J&J CineClub
 
+## v1.6.2 — 29/11/2026
+
+- Gesto de exclusão refeito para capturar eventos de toque na camada externa e estável do cartão, inclusive quando iniciados sobre capa, título, marcações e estrelas. Eventos de ponteiro de toque não interferem; perda de captura de um elemento filho não cancela o arraste. Mouse e caneta têm tratamento separado.
+- Deslocamento reconhecido a partir de 5 px e lixeira revelada ao soltar após 16 px. Mantém rolagem vertical, toques simples, fechamento por arraste à direita e confirmação de exclusão. Suprime cliques acidentais após deslizar.
+- Testes: sintaxe, igualdade da base inicial e nove cenários simulados com os próprios manipuladores (cinco regiões do cartão, toque simples, rolagem vertical, deslize rápido e mouse). Ainda não validado em aparelho físico; testar no celular após publicação. Dados, sincronização e fichas não modificados.
+
 ## v1.6.1 — 29/11/2026
 
 - Lixeira acionada por deslize direto, sem espera de 280 ms. Movimento horizontal reconhecido a partir de 6 px e lixeira revelada ao soltar após 18 px (antes 42 px). Arraste pode começar em qualquer parte do cartão; toques simples nos controles e rolagem vertical continuam previstos.
